@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acerca / Contacto</title>
+  <meta name="description" content="Contacto — Nuestras Historias (UTELVT). Dirección, teléfono, correo y formulario de contacto." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Chatbot widget -->
+<div id="chatbot-root" aria-live="polite">
+  <button id="chat-toggle" aria-expanded="false" aria-controls="chat-window"
+          aria-label="Abrir chat" title="Chat con nosotros">💬</button>
+
+  <div id="chat-window" role="dialog" aria-label="Chat de ayuda" aria-hidden="true">
+    <header class="chat-header">
+      <div class="chat-title">
+        <img src="chatbot.png" alt="logo" class="chat-logo">
+        <div>
+          <strong>Nuestro Asistente</strong>
+          <div class="chat-sub">¿En qué podemos ayudarte?</div>
+        </div>
+      </div>
+      <button id="chat-close" aria-label="Cerrar chat">✕</button>
+    </header>
+
+    <main class="chat-body" id="chatBody" tabindex="0">
+      <div class="messages" id="chatMessages"></div>
+      <div class="typing" id="chatTyping" style="display:none">
+        Nuestro asistente está escribiendo...
+      </div>
+    </main>
+
+    <footer class="chat-footer">
+      <div class="quick-replies" id="quickReplies"></div>
+      <div class="chat-input-row">
+        <input id="chatInput" placeholder="Escribe tu pregunta..." aria-label="Escribe tu mensaje">
+        <button id="chatSend" aria-label="Enviar mensaje">Enviar</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+  <!-- NAVBAR (mantener igual a las otras páginas) -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass" aria-label="Barra de navegación">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="logoutelvt.png" class="logo" alt="logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenuA"
+              aria-controls="navMenuA" aria-expanded="false" aria-label="Alternar navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenuA">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="bios.html">Biografías</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">Acerca/Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5" id="main-content" role="main">
+    <h2 class="mb-4">Contáctanos</h2>
+
+    <p>
+      Si deseas comunicarte con el equipo responsable del proyecto <strong>Nuestras Historias</strong> (UTELVT),
+      utiliza los datos de contacto o completa el formulario. Responderemos a la brevedad.
+    </p>
+
+    <div class="row g-4">
+      <!-- Datos de contacto -->
+      <div class="col-lg-5">
+        <div class="card p-3 mb-3" role="region" aria-labelledby="contactInfoTitle">
+          <h3 id="contactInfoTitle" class="h5">Datos de contacto</h3>
+
+          <dl class="row mt-3">
+            <dt class="col-sm-4">Dirección</dt>
+            <dd class="col-sm-8">
+              <!-- Reemplaza la dirección por la dirección oficial de la sede -->
+              Sede Esmeraldas — Universidad Técnica Luis Vargas Torres<br>
+              La Concordia, Km. 1 ½  vía a Las Villegas
+            </dd>
+
+            <dt class="col-sm-4">Teléfono</dt>
+            <dd class="col-sm-8">
+              <a href="(06) 299 1770" aria-label="Llamar al teléfono">(06) 299 1770</a>
+              <div class="small text-muted">Lunes a viernes, 09:00 – 17:00</div>
+            </dd>
+
+            <dt class="col-sm-4">Correo</dt>
+            <dd class="col-sm-8">
+              <a href="extlaconcordia@utelvt.edu.ec" aria-label="Enviar correo">extlaconcordia@utelvt.edu.ec</a>
+            </dd>
+          </dl>
+
+          <hr>
+
+          <h4 class="h6">Horario de atención</h4>
+          <p class="small mb-0">Lunes a Viernes — 08:00 a 17:00</p>
+        </div>
+
+        <!-- Mapa (opcional: inserta iframe real o enlace a Google Maps) -->
+        <div class="card p-3">
+          <h5 class="h6">Ubicación</h5>
+          <p class="small">Ver en el mapa</p>
+          <!-- Inserta aquí un iframe de Google Maps si lo deseas; por ahora dejamos un enlace -->
+          <a href="https://maps.app.goo.gl/HYsk7zLJbqAyHi7s8" target="_blank" rel="noopener noreferrer">Abrir ubicación en Google Maps</a>
+        </div>
+      </div>
+
+      <!-- Formulario de contacto -->
+      <div class="col-lg-7">
+        <div class="card p-3" role="form" aria-labelledby="formTitle">
+          <h3 id="formTitle" class="h5 mb-3">Enviar un mensaje</h3>
+
+          <!-- Alertas para feedback -->
+          <div id="contactAlert" class="alert d-none" role="alert" aria-live="assertive"></div>
+
+          <form id="contactForm" action="contacto.php" method="POST" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="name" class="form-label">Nombre completo</label>
+                <input type="text" id="name" name="name" class="form-control" required aria-required="true" placeholder="Tu nombre completo">
+                <div class="invalid-feedback">Por favor ingrese su nombre.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="email" id="email" name="email" class="form-control" required aria-required="true" placeholder="ejemplo@correo.com">
+                <div class="invalid-feedback">Por favor ingrese un correo válido.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="subject" class="form-label">Asunto</label>
+                <input type="text" id="subject" name="subject" class="form-control" required placeholder="Motivo del mensaje">
+                <div class="invalid-feedback">Por favor ingrese el asunto.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="message" class="form-label">Mensaje</label>
+                <textarea id="message" name="message" class="form-control" rows="6" required placeholder="Escribe tu mensaje aquí..."></textarea>
+                <div class="invalid-feedback">Por favor ingrese su mensaje.</div>
+              </div>
+
+              <!-- Campo oculto que ayuda a identificar el origen (opcional) -->
+              <input type="hidden" name="origin" value="about_page">
+
+              <div class="col-12 d-flex gap-2 align-items-center">
+                <button id="contactSubmit" type="submit" class="btn btn-custom">Enviar mensaje</button>
+                <div id="sendingSpinner" class="visually-hidden" aria-hidden="true">Enviando…</div>
+                <div class="ms-auto small text-muted">Responderemos dentro de 48 horas hábiles.</div>
+              </div>
+            </div>
+          </form>
+
+          <p class="small mt-3 text-muted">
+            Protegemos tus datos. Esta información será utilizada únicamente para responder tu consulta. Si deseas, incluye un teléfono de contacto en el mensaje.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">© <span id="yearA"></span> Nuestras Historias — UTE-LVT</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Manejo de envío del formulario: validación y envío por AJAX (fallback a envío tradicional si JS falla)
+    (function(){
+      const form = document.getElementById('contactForm');
+      const alertEl = document.getElementById('contactAlert');
+      const submitBtn = document.getElementById('contactSubmit');
+      const spinner = document.getElementById('sendingSpinner');
+
+      function showAlert(type, message) {
+        alertEl.className = 'alert';
+        alertEl.classList.add(type === 'success' ? 'alert-success' : 'alert-danger');
+        alertEl.textContent = message;
+        alertEl.classList.remove('d-none');
+      }
+
+      function clearAlert() {
+        alertEl.className = 'alert d-none';
+        alertEl.textContent = '';
+      }
+
+      form.addEventListener('submit', function(e){
+        // client-side validation using Constraint Validation API
+        if (!form.checkValidity()) {
+          form.classList.add('was-validated');
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+
+        // Prevent default submit and use AJAX to provide immediate feedback
+        e.preventDefault();
+        submitBtn.disabled = true;
+        spinner.classList.remove('visually-hidden');
+        spinner.setAttribute('aria-hidden', 'false');
+        clearAlert();
+
+        const data = new FormData(form);
+
+        fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' } // preferimos JSON de respuesta
+        })
+        .then(async response => {
+          const text = await response.text();
+          let json;
+          try { json = JSON.parse(text); } catch (err) { json = null; }
+
+          if (response.ok) {
+            showAlert('success', (json && json.message) ? json.message : 'Mensaje enviado correctamente.');
+            form.reset();
+            form.classList.remove('was-validated');
+          } else {
+            const msg = (json && json.errors) ? json.errors.join(' ') : (json && json.message) ? json.message : 'Ocurrió un error al enviar el formulario.';
+            showAlert('error', msg);
+          }
+        })
+        .catch((err) => {
+          console.error('Error envío contacto:', err);
+          showAlert('error', 'No se pudo conectar con el servidor. Intenta más tarde.');
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          spinner.classList.add('visually-hidden');
+          spinner.setAttribute('aria-hidden', 'true');
+        });
+      });
+    })();
+  </script>
+  <script src="interaccion.js"></script>
+<script src="chatbot.js"></script>
+
+</body>
+</html>

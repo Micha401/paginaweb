@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inicio — Universidad Técnica "Luis Vargas Torres" de Esmeraldas</title>
+  <meta name="description" content=" Universidad Técnica Luis Vargas Torres (UTELVT)." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="estilos.css" />
+  <link rel="icon" href="logoutelvt.png" type="logoutelvt.png" />
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main-content">Saltar al contenido</a>
+
+  <!-- NAVBAR / ENCABEZADO (igual que antes) -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass" aria-label="Barra de navegación principal">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="logoutelvt.png" alt="Logo UTE-LVT" class="logo">
+        <span class="ms-2 brand-title">UTELVT</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Alternar navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://utelvt.edu.ec/concordia/#">Quiénes somos</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://utelvt.edu.ec/concordia/soporte-academico/">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://vicerrectoradoinvestigacionutlvte.com/noticias2021utelvt#ul-id-419-3">Noticias</a></li>
+          <li class="nav-item"><a class="nav-link" href="bios.html">Biografías</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+  <header class="hero text-light text-center" role="banner" aria-label="Presentación principal">
+    <div class="container">
+      <h1 class="display-5">Historias que enseñan, experiencias que inspiran</h1>
+      <p class="lead mb-4">
+        Proyecto desarrollado por estudiantes de la <strong>Universidad Técnica Luis Vargas Torres (UTELVT)</strong>.
+        Compartimos trayectorias, recursos y actividades para apoyar la formación académica y profesional.
+      </p>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="bios.html" class="btn btn-lg btn-outline-light">Ver biografías</a>
+        <a href="https://utelvt.edu.ec/concordia/#" class="btn btn-lg btn-light">Quiénes somos</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT (resumido aquí; conservar el resto del index anterior) -->
+  <main id="main-content" class="container my-5" role="main">
+    <!-- (Secciones institucionales previas: about, services, news, etc.) -->
+    <!-- ... (mantén las secciones About/Services/News ya creadas) ... -->
+
+    <!-- CUADROS: 1 grande arriba (proyecto) y 3 abajo donde colocamos: Misión, Visión, Valores -->
+    <section aria-labelledby="quickCards" class="mb-5">
+      <h2 id="quickCards" class="h5 visually-hidden">Accesos rápidos</h2>
+
+      <div class="row g-4">
+        <div class="col-12">
+          <div class="card big-card p-4">
+            <h3>Historia UTELVT</h3>
+            <p>La Universidad Técnica Luis Vargas Torres de Esmeraldas fue creada el 4 de mayo de 1970 mediante ley, iniciando sus actividades el 22 de agosto del mismo año con la instalación de su primera Asamblea Universitaria y el nombramiento de su primer rector, el Dr. Luis Prado Viteri. En sus inicios, la universidad se formó a partir de extensiones de otras instituciones, como la Universidad Central del Ecuador y la Universidad Laica Vicente Rocafuerte, integrando carreras en áreas forestales, zootécnicas y de educación. 
+                Con el paso del tiempo amplió su estructura académica, creando nuevas facultades y consolidándose como una institución pública autónoma, orientada a la formación profesional, la investigación y el desarrollo regional en la provincia de Esmeraldas.</p>
+            <div>
+              <a href="https://utelvt.edu.ec/concordia/#" class="btn btn-custom me-2">¿Quiénes somos?</a>
+              <a href="about.html#contact" class="btn btn-outline-custom">Contáctanos</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Misión -->
+        <div class="col-md-4">
+          <article class="card p-3 small-card interactive-card" id="card-mision" tabindex="0" role="region" aria-labelledby="misionTitle" aria-expanded="false">
+            <div class="card-body">
+              <h5 id="misionTitle">Misión</h5>
+              <p class="card-summary">Fomentar, orientar y fortalecer la formación profesional de tercer y cuarto nivel, la investigación científica, innovación y tecnología para la búsqueda de la verdad, el desarrollo, la cultura universal y ancestral Ecuatoriana</p>
+
+              <!-- contenido extra oculto / se expande con JS -->
+              <div class="card-extra" id="misionExtra" aria-hidden="true">
+                <p>Integrando procesos claves, para promover un estrecho vínculo con la sociedad, el desarrollo de investigaciones multi e interdisciplinarias que contribuyan a lograr impactos sociales, económicos, ambientales, científicos y tecnológicos en la región, así como la formación de profesionales competentes, que contribuyan de forma efectiva con su desempeño al desarrollo sustentable del país.</p>
+              </div>
+
+              <div class="mt-3 d-flex gap-2">
+                <button class="btn btn-sm btn-outline-custom btn-toggle" data-target="#misionExtra" aria-controls="misionExtra" aria-expanded="false">Más</button>
+                <a href="https://vicerrectoradoinvestigacionutlvte.com/enlacesdeinteres#ul-id-143-3" class="btn btn-sm btn-custom">Ver servicios</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Visión -->
+        <div class="col-md-4">
+          <article class="card p-3 small-card interactive-card" id="card-vision" tabindex="0" role="region" aria-labelledby="visionTitle" aria-expanded="false">
+            <div class="card-body">
+              <h5 id="visionTitle">Visión</h5>
+              <p class="card-summary">Ser un referente a nivel nacional e internacional  de excelencia académica, científica, tecnológica y cultural, que incide positivamente en el desarrollo equitativo e integral de la sociedad.</p>
+
+              <div class="card-extra" id="visionExtra" aria-hidden="true">
+                <p>Queremos consolidarnos como un espacio de consulta y difusión para estudiantes, docentes y público en general, apoyando la continuidad formativa y la innovación pedagógica.</p>
+              </div>
+
+              <div class="mt-3 d-flex gap-2">
+                <button class="btn btn-sm btn-outline-custom btn-toggle" data-target="#visionExtra" aria-controls="visionExtra" aria-expanded="false">Más</button>
+                <a href="about.html" class="btn btn-sm btn-custom">Acerca</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Valores -->
+        <div class="col-md-4">
+          <article class="card p-3 small-card" id="card-valores" role="region" aria-labelledby="valoresTitle">
+            <div class="card-body">
+              <h5 id="valoresTitle">Valores</h5>
+              <p class="card-summary">Los valores de nuestra universidad son la base de nuestra identidad. No son solo palabras, sino principios que guían nuestra formación y convivencia. 
+                                      Cada uno de ellos nos recuerda cómo queremos aprender, enseñar y transformar la sociedad</p>
+
+              <div class="mt-3 d-grid gap-2">
+                <!-- cada botón abre el modal de glosario (ya está implementado en interaccion.js) -->
+                <button type="button" class="btn btn-sm btn-value" data-bs-toggle="modal" data-bs-target="#glossaryModal" data-term="Responsabilidad">Responsabilidad</button>
+                <button type="button" class="btn btn-sm btn-value" data-bs-toggle="modal" data-bs-target="#glossaryModal" data-term="Colaboración">Colaboración</button>
+                <button type="button" class="btn btn-sm btn-value" data-bs-toggle="modal" data-bs-target="#glossaryModal" data-term="Respeto">Respeto</button>
+                <button type="button" class="btn btn-sm btn-value" data-bs-toggle="modal" data-bs-target="#glossaryModal" data-term="Transparencia">Transparencia</button>
+              </div>
+
+              <div class="mt-3 small text-muted">Pulsa algún valor para ver su definición.</div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GLOSSARY MODAL (idéntico al que tienes; se reutiliza) -->
+  <div class="modal fade" id="glossaryModal" tabindex="-1" aria-labelledby="glossaryTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="glossaryTitle">Término</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="glossaryBody">Definición...</div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer, chatbot y scripts (iguales que tienes) -->
+  <footer class="footer mt-5" role="contentinfo">
+    <div class="container text-center small">© <span id="year"></span> Nuestras Historias — Universidad Técnica Luis Vargas Torres (UTE-LVT)</div>
+  </footer>
+
+  <div id="chatbot-root" aria-live="polite">
+    <button id="chat-toggle" aria-expanded="false" aria-controls="chat-window" aria-label="Abrir chat" title="Chat con nosotros">💬</button>
+    <div id="chat-window" role="dialog" aria-label="Chat de ayuda" aria-hidden="true">
+      <header class="chat-header">
+        <div class="chat-title">
+          <img src="chatbot.png" alt="logo" class="chat-logo">
+          <div>
+            <strong>Nuestro Asistente</strong>
+            <div class="chat-sub">¿En qué podemos ayudarte?</div>
+          </div>
+        </div>
+        <button id="chat-close" aria-label="Cerrar chat">✕</button>
+      </header>
+      <main class="chat-body" id="chatBody" tabindex="0">
+        <div class="messages" id="chatMessages"></div>
+        <div class="typing" id="chatTyping" style="display:none">Nuestro asistente está escribiendo...</div>
+      </main>
+      <footer class="chat-footer">
+        <div class="quick-replies" id="quickReplies"></div>
+        <div class="chat-input-row">
+          <input id="chatInput" placeholder="Escribe tu pregunta..." aria-label="Escribe tu mensaje">
+          <button id="chatSend" aria-label="Enviar mensaje">Enviar</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="interaccion.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

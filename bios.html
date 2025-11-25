@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biografías — Nuestras Historias</title>
+  <meta name="description" content="Biografías interactivas de estudiantes — UTELVT">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass" aria-label="Barra de navegación">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="logoutelvt.png" class="logo" alt="logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenuB"
+              aria-controls="navMenuB" aria-expanded="false" aria-label="Alternar navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenuB">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="bios.html">Biografías</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Acerca/Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <h2 class="mb-4 text-center">Biografías Interactivas</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card main-bio p-4 text-center" id="mainBio1" role="button" tabindex="0" aria-pressed="false" onclick="toggleSubs('subs1')">
+          <h4>Michael Esteven Gomez Fallain</h4>
+          <p>Mi nombre es Maicol de 22 años, me apasiona la ciberseguridad y cómo puede aplicarse para proteger entornos educativos y laborales. Además, soy paramédico de ambulancia, con especial dedicación a la atención de pacientes críticos, donde la rapidez y la precisión son esenciales. 
+            Me interesa unir la disciplina técnica con la sensibilidad humana, aportando tanto en el ámbito digital como en el cuidado de la vida.</p>
+          <button class="btn btn-custom" onclick="toggleSubs('subs1')">Abrir capítulos</button>
+        </div>
+
+        <div id="subs1" class="subs collapse mt-3" aria-hidden="true">
+          <div class="row g-3">
+            <div class="col-6"><div class="card subcard p-3" role="button" tabindex="0" onclick="openStory('story-a-1')">Infancia</div></div>
+            <div class="col-6"><div class="card subcard p-3" role="button" tabindex="0" onclick="openStory('story-a-2')">Educación inicial </div></div>
+            <div class="col-6"><div class="card subcard p-3" role="button" tabindex="0" onclick="openStory('story-a-3')">Universidad</div></div>
+            <div class="col-6"><div class="card subcard p-3" role="button" tabindex="0" onclick="openStory('story-a-4')">Proyección</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card main-bio p-4 text-center" id="mainBio2" role="button" tabindex="0" aria-pressed="false" onclick="toggleSubs('subs2')">
+          <h4>Joel Alejandro Cabrera Merchan</h4>
+          <p>Hola!! me llamo Joel de 24 años, quien disfruta realizar servicios técnicos. Su habilidad práctica y su interés por resolver problemas lo convierten en un apoyo esencial en tareas de mantenimiento, instalación y soporte tecnológico. 
+            Juntos compartimos el compromiso de aportar soluciones útiles y responsables en nuestros distintos campos de acción. </p>
+          <button class="btn btn-custom" onclick="toggleSubs('subs2')">Abrir capítulos</button>
+        </div>
+
+        <div id="subs2" class="subs collapse mt-3" aria-hidden="true">
+          <div class="row g-3">
+            <div class="col-6"><div class="card subcard p-3" role="button" tabindex="0" onclick="openStory('story-b-1')">Infancia</div></div>
+            <div class="col-6"><div class="card subcard p-3" role="button" tabindex="0" onclick="openStory('story-b-2')">Educación inicial</div></div>
+            <div class="col-6"><div class="card subcard p-3" role="button" tabindex="0" onclick="openStory('story-b-3')">Universidad</div></div>
+            <div class="col-6"><div class="card subcard p-3" role="button" tabindex="0" onclick="openStory('story-b-4')">Proyección</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal historia -->
+    <div class="modal fade" id="storyModal" tabindex="-1" aria-labelledby="storyTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="storyTitle">Capítulo</h5>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <div id="storyText">Texto...</div>
+            <div id="storyCarousel" class="carousel slide mt-3" data-bs-ride="carousel">
+              <div class="carousel-inner" id="carouselInner"></div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#storyCarousel" data-bs-slide="prev" aria-label="Anterior">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#storyCarousel" data-bs-slide="next" aria-label="Siguiente">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer mb-5" role="contentinfo">© <span id="yearB"></span> Nuestras Historias — UTE-LVT</footer>
+
+  <!-- Chatbot widget -->
+  <div id="chatbot-root" aria-live="polite">
+    <button id="chat-toggle" aria-expanded="false" aria-controls="chat-window" aria-label="Abrir chat" title="Chat con nosotros">💬</button>
+
+    <div id="chat-window" role="dialog" aria-label="Chat de ayuda" aria-hidden="true">
+      <header class="chat-header">
+        <div class="chat-title">
+          <img src="chatbot.png" alt="logo" class="chat-logo">
+          <div>
+            <strong>Nuestro Asistente</strong>
+            <div class="chat-sub">¿En qué podemos ayudarte?</div>
+          </div>
+        </div>
+        <button id="chat-close" aria-label="Cerrar chat">✕</button>
+      </header>
+
+      <main class="chat-body" id="chatBody" tabindex="0">
+        <div class="messages" id="chatMessages"></div>
+        <div class="typing" id="chatTyping" style="display:none">Nuestro asistente está escribiendo...</div>
+      </main>
+
+      <footer class="chat-footer">
+        <div class="quick-replies" id="quickReplies"></div>
+        <div class="chat-input-row">
+          <input id="chatInput" placeholder="Escribe tu pregunta..." aria-label="Escribe tu mensaje">
+          <button id="chatSend" aria-label="Enviar mensaje">Enviar</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="interaccion.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>
